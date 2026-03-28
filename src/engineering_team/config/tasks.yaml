@@ -1,0 +1,64 @@
+design_task:
+  description: >
+    Create a concise design for a python module.
+
+  expected_output: >
+    Markdown design.
+
+  agent: engineering_lead
+  output_file: output/{module_name}_design.md
+
+
+code_task:
+  description: >
+    Write a COMPLETE and RUNNABLE python module.
+
+    STRICT RULES:
+    - Output ONLY Python code
+    - DO NOT include ``` or markdown
+    - Code must run without errors
+    - Define classes BEFORE use
+
+  expected_output: >
+    ONLY valid Python code.
+
+  agent: backend_engineer
+  context:
+    - design_task
+  output_file: output/{module_name}.py
+
+
+frontend_task:
+  description: >
+    Write a RUNNABLE Gradio UI.
+
+    STRICT RULES:
+    - ONLY Python code
+    - NO markdown
+    - Use ONE global account object
+
+  expected_output: >
+    ONLY valid Python code.
+
+  agent: frontend_engineer
+  context:
+    - code_task
+  output_file: output/app.py
+
+
+test_task:
+  description: >
+    Write RUNNABLE unit tests.
+
+    STRICT RULES:
+    - ONLY Python code
+    - NO markdown
+    - Use setUp()
+
+  expected_output: >
+    ONLY valid Python code.
+
+  agent: test_engineer
+  context:
+    - code_task
+  output_file: output/test_{module_name}.py
